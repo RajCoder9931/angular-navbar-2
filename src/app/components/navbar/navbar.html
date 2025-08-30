@@ -1,0 +1,33 @@
+<nav class="nav" role="navigation">
+  <div class="brand">
+    <a routerLink="/" (click)="close()">MyApp</a>
+  </div>
+
+  <button
+    class="toggle"
+    type="button"
+    aria-label="Toggle menu"
+    [attr.aria-expanded]="isOpen"
+    (click)="isOpen = !isOpen">
+    ☰
+  </button>
+
+  <ul class="links" [class.open]="isOpen" id="primary-menu">
+    <li>
+      <a routerLink="/"
+         routerLinkActive="active"
+         [routerLinkActiveOptions]="{ exact: true }"
+         (click)="close()">Home</a>
+    </li>
+    <li>
+      <a routerLink="/about"
+         routerLinkActive="active"
+         (click)="close()">About</a>
+    </li>
+    <li>
+      <a routerLink="/contact"
+         routerLinkActive="active"
+         (click)="close()">Contact</a>
+    </li>
+  </ul>
+</nav>

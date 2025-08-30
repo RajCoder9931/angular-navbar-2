@@ -1,0 +1,74 @@
+/* Base nav container */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: .75rem 1rem;
+  background: #fff;
+  border-bottom: 1px solid #eee;
+}
+
+/* Brand */
+.brand a {
+  font-weight: 700;
+  text-decoration: none;
+  color: #111;
+}
+
+/* Toggle (hamburger) for mobile */
+.toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* Links */
+.links {
+  display: flex;
+  gap: .5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.links a {
+  display: block;
+  padding: .5rem .75rem;
+  text-decoration: none;
+  color: #111;
+  border-radius: .5rem;
+}
+
+.links a:hover,
+.links a.active {
+  background: #f0f0f0;
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+  .toggle { display: block; }
+
+  .links {
+    position: absolute;
+    top: 56px;       /* matches nav height */
+    right: 0;
+    left: 0;
+    display: none;   /* hidden until open */
+    flex-direction: column;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+  }
+
+  .links.open { display: flex; }
+
+  .links li {
+    border-top: 1px solid #f6f6f6;
+  }
+}
